@@ -178,10 +178,15 @@ def sanitize_event_lines(event_lines, cfg, debug=False):
 
     current_prop = None
 
+    owner_found = 0
+
     for line in event_lines:
         raw = line.rstrip("\r\n")
 
         if raw == "BEGIN:VEVENT" or raw == "END:VEVENT":
+            if raw == "END:VEVENT":
+                if not owner_found:
+                    out.append("X-OWNER:pml_filterics.py\n")
             out.append(line)
             current_prop = None
             continue
@@ -211,6 +216,9 @@ def sanitize_event_lines(event_lines, cfg, debug=False):
         else:
             if debug:
                 print(f"[DEBUG] Dropped property {prop_name}", file=sys.stderr)
+        if prop_name == "X-OWNER":
+            owner_found = 1
+
 
     if debug:
         has_begin = any(l.strip() == "BEGIN:VEVENT" for l in out)
