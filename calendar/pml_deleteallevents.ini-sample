@@ -1,0 +1,29 @@
+[google]
+# OAuth client credentials JSON from Google Cloud Console
+credentials_file = /Users/wil/.pml/credentials.json
+
+# Token cache path (created automatically on first run)
+token_file = /Users/wil/.pml/token.pickle
+
+# Required scopes (comma-separated). Calendar full access:
+scopes = https://www.googleapis.com/auth/calendar
+
+[calendar]
+# Calendar ID ("primary" or full calendar address)
+calendar_id = some@calendar-id # CHANGE THIS
+
+[options]
+# true/false – log extra info
+debug = true
+
+# true/false – log what *would* be deleted, but don't delete
+dry_run = false
+
+# true/false – if true, only delete events that have owner_key:owner_value
+# If false, ALL events on the calendar are deleted.
+filter_by_owner = true
+
+# These are used only if filter_by_owner = true
+owner_key = X-OWNER
+owner_value = pml_filterics.py
+
