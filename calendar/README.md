@@ -8,3 +8,13 @@ website:
 $ ./pml_filterics.py -i ~/Downloads/pml.ics -o ~/Downloads/upload.ics
 
 
+
+To import, go to Google Calendar. On the left menu, go down to "Other
+Calendars", and click "+". On the Import screen, select the file
+to import ("upload.ics"), and select the Calendar to upload to ("Web
+Site Visible").
+
+Note that you can upload over and over, but deleted events won't be
+deleted. We can probably change the script to uploaded deleted events
+with a flag to delete them, instead of just excluding them from the
+import.
